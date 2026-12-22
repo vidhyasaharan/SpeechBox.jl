@@ -1,0 +1,13 @@
+# Keeps [compat] bounds and GitHub Actions versions up to date (replaces CompatHelper).
+# The root directory covers the whole Pkg workspace (root, test/ and docs/ projects).
+# TimeFrequencyAnalysis is unregistered (pulled in via [sources]), so its compat is bumped by hand.
+version: 2
+updates:
+  - package-ecosystem: "julia"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"

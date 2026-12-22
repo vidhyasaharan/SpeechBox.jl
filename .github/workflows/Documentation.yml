@@ -11,7 +11,7 @@ permissions:
   pull-requests: read
   statuses: write
 env:
-  JULIA_PKG_USE_CLI_GIT: 'true' # the docs environment resolves TimeFrequencyAnalysis from its GitHub url via [sources]
+  JULIA_PKG_USE_CLI_GIT: 'true' # the workspace resolves TimeFrequencyAnalysis from its GitHub url via the root [sources]
 jobs:
   docs:
     name: Documentation
@@ -23,7 +23,7 @@ jobs:
           version: '1'
       - uses: julia-actions/cache@v2
       - name: Install dependencies
-        run: julia --project=docs -e 'using Pkg; Pkg.develop(PackageSpec(path=pwd())); Pkg.instantiate()'
+        run: julia --project=docs -e 'using Pkg; Pkg.instantiate()' # docs is a workspace project; SpeechBox comes from [sources] path = ".."
       - name: Build and deploy docs
         run: julia --project=docs docs/make.jl
         env:

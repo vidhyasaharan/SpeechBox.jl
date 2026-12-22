@@ -12,7 +12,7 @@ using Random
 #them (lpc) only assert loose statistical tolerances.
 Random.seed!(2026)
 
-testdir = normpath(joinpath(dirname(pathof(SpeechBox)),"../test/"))
+testdir = @__DIR__
 srcdir = normpath(joinpath(dirname(pathof(SpeechBox)),"../src/"))
 
 x, fs = wavread(joinpath(testdir,"King.wav"))
